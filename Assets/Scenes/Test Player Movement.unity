@@ -1740,6 +1740,11 @@ MonoBehaviour:
   - {fileID: 6825268343305966117, guid: 63860e94e35a7a8489edda0f08dc454e, type: 3}
   entrancePrefab: {fileID: 678990629020888124, guid: c3bf0b05aad12f744911ad3d67dfa3cf, type: 3}
   exitPrefab: {fileID: 5930152432202969747, guid: e6955730c3d201940add83bff4c9c32a, type: 3}
+  bossRoomPrefabs:
+  - {fileID: 5768087009582277030, guid: 6672038055aa49e4faa8a5caaa5658ae, type: 3}
+  - {fileID: 7402351045475598557, guid: a17a90809a8a6ad4aabafd3ab0681eb6, type: 3}
+  bossEntrancePrefab: {fileID: 8308917607651273319, guid: 20a60721c308418428bc707800c15338, type: 3}
+  bossExitPrefab: {fileID: 5283971164435162309, guid: e95d26d822d88ab4b8b432c8409b9357, type: 3}
   enemyPrefabs:
   - {fileID: 5411966447077713983, guid: b2adbefa0bd7e5b44b30dd7ac753b1de, type: 3}
   - {fileID: 5832791005977068484, guid: bd4cc2b81858705448e6749d3063a9be, type: 3}
@@ -1749,6 +1754,10 @@ MonoBehaviour:
   - {fileID: 7372492805429827137, guid: f2bd4f80d9417dd429b7a99baf382621, type: 3}
   - {fileID: 8992027542859922923, guid: 596882c4e53ef17438129409f6c5e4a0, type: 3}
   - {fileID: 7463643377670365762, guid: 1133712b15c84b34cacb3b5d3cc0443a, type: 3}
+  bossPrefabs:
+  - {fileID: 4626618351111898447, guid: d552354014296d145870917be4a4e011, type: 3}
+  - {fileID: 4796166515845362923, guid: 827cb8744a5bd214f9e7b8c77918cba9, type: 3}
+  - {fileID: 1234278084547285864, guid: f886af923356f964e96386f4b62e68b5, type: 3}
   playerPrefab: {fileID: 7626503919488844529, guid: a6cb8c6de1fc2bc4096262f8878ba1e4, type: 3}
   playerSpawner: {fileID: 1751229549}
   dungeonCompleteText: {fileID: 136698463}

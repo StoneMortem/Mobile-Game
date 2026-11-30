@@ -181,19 +181,21 @@ public class Upgrades : MonoBehaviour
     {
         if (PS.goldAmt >= dmgCost)
         {
-            dmgLvl++;
-            PS.dmgLvl++;
-            PS.SetDmg(2 * PS.dmgLvl * 1.25f);
-            dmgCost = dmgLvl * 10f * 1.5f;
             PS.goldAmt -= (int)dmgCost;
-            Debug.Log("Damage upgraded to level " + dmgLvl + ". Gold remaining: " + PS.goldAmt);
+
             PS.dmgLvl++;
+
+            PS.SetDmg(2 * PS.dmgLvl * 1.25f);
+            dmgCost = PS.dmgLvl * 10f * 1.5f;
+
+            Debug.Log("Damage upgraded to level " + dmgLvl + ". Gold remaining: " + PS.goldAmt);
         }
         else
         {
             Debug.Log("Not enough gold to upgrade damage. Gold needed: " + dmgCost + ", Gold available: " + PS.goldAmt);
         }
         PS.SaveStats();
+        InitDescriptions();
     }
 
     public void UpgradeCrit()
@@ -201,10 +203,14 @@ public class Upgrades : MonoBehaviour
 
         if (PS.goldAmt >= critCost)
         {
-            critLvl++;
-            critCost = critLvl * 10f * 1.5f;
             PS.goldAmt -= (int)critCost;
+
+            critLvl++;
+            PS.critLvl++;
+
+            critCost = critLvl * 10f * 1.5f;
             PS.SetCrit(critLvl);
+
             Debug.Log("Crit chance upgraded to level " + critLvl + ". Gold remaining: " + PS.goldAmt);
         }
         else

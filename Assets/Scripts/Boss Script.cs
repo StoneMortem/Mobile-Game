@@ -16,6 +16,7 @@ public class BossScript : MonoBehaviour
     public bool canAtk1 = true;
     public bool canAtk2 = true;
     private bool frozen = false;
+    private bool Dead = false;
     private float frozenTime = 0;
 
     [SerializeField] GameObject FireWormProj;
@@ -97,9 +98,14 @@ public class BossScript : MonoBehaviour
         {
             frozenTime -= Time.deltaTime;
 
-            if (frozenTime <= 0f)
+            if (frozenTime <= 0f && !Dead)
             {
                 frozen = false;
+                anim.enabled = true;
+            }
+            else
+            {
+                anim.enabled = false;
             }
         }
     }
@@ -178,7 +184,7 @@ public class BossScript : MonoBehaviour
         {
             canAtk1 = false;
             canAtk2 = false;
-            Die();
+            StartCoroutine(Die());
 
         }
         else
@@ -219,9 +225,13 @@ public class BossScript : MonoBehaviour
     }
 
 
-    private void Die()
+    private IEnumerator Die()
     {
         anim.Play("Death");
+        yield return null;
+        AnimatorStateInfo state = anim.GetCurrentAnimatorStateInfo(0);
+        yield return new WaitForSeconds(state.length);
+
         //PS.gold += level * 2;
         PS.kills += 1;
         if (PS.kills % 2 == 0)

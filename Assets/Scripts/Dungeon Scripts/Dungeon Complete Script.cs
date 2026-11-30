@@ -2,14 +2,21 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class DungeonCompleteScript : MonoBehaviour
 {
     public static DungeonCompleteScript Instance;
+
+    [Header("UI")]
     private TextMeshProUGUI dungeonCompleteText;
+    private Button adButton;
+    private Button noAdButton;
 
     // SETTERS
     public void SetDungeonCompleteText(TextMeshProUGUI dungeonCompleteText) { this.dungeonCompleteText = dungeonCompleteText; }
+    public void SetAdButton(Button button) { adButton = button; }
+    public void SetNoAdButton(Button button) { noAdButton = button; }
 
     void Awake()
     {
@@ -57,7 +64,34 @@ public class DungeonCompleteScript : MonoBehaviour
         PlayerScript.Instance.FailedDungeonCoins(coins);
 
         dungeonCompleteText.text = "Dungeon Failed...";
-        StartCoroutine(ToUpgradeScreen(4f));
+
+        // Turn on buttons after a few seconds
+
+        StartCoroutine(FailedButtons(2f));
     }
 
+    private IEnumerator FailedButtons(float linger)
+    {
+        yield return new WaitForSeconds(linger);
+
+        adButton.gameObject.SetActive(true);
+        noAdButton.gameObject.SetActive(true);
+
+        adButton.onClick.AddListener(ReviveWithAd);
+        noAdButton.onClick.AddListener(NoRevive);
+    }
+
+
+
+    // BUTTON METHODS
+
+    public void ReviveWithAd()
+    {
+        // Ad and revive logic here
+    }
+
+    public void NoRevive()
+    {
+        StartCoroutine(ToUpgradeScreen(0f));
+    }
 }

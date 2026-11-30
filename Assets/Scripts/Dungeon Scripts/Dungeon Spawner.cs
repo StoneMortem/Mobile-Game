@@ -1,8 +1,6 @@
-using System.Xml;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Tilemaps;
 using TMPro;
+using UnityEngine.UI;
 
 public class DungeonSpawner : MonoBehaviour
 {
@@ -31,8 +29,14 @@ public class DungeonSpawner : MonoBehaviour
 
     [Header("UI")]
     [SerializeField] TextMeshProUGUI dungeonCompleteText;
+    public Button adButton;
+    public Button noAdButton;
 
-    
+    void Awake()
+    {
+        adButton.gameObject.SetActive(false);
+        noAdButton.gameObject.SetActive(false);
+    }
 
     void Start()
     {
@@ -138,6 +142,8 @@ public class DungeonSpawner : MonoBehaviour
         DungeonCompleteScript dcScript = completeDungeonTrigger.GetComponent<DungeonCompleteScript>();
 
         dcScript.SetDungeonCompleteText(dungeonCompleteText);
+        dcScript.SetAdButton(adButton);
+        dcScript.SetNoAdButton(noAdButton);
     }
 
     void SpawnEnemy(Transform enemySpawn, RoomScript room, bool boss)

@@ -36,6 +36,7 @@ Transform:
   - {fileID: 4920099571796413367}
   - {fileID: 3075776652703254485}
   - {fileID: 5649904776642480484}
+  - {fileID: 5114760300583409813}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!156049354 &4688971044787639374
@@ -5743,3 +5744,89 @@ TilemapRenderer:
   m_SortOrder: 0
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
+--- !u!1001 &3381634444796766633
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3839096163367168282}
+    m_Modifications:
+    - target: {fileID: 1470286837062468437, guid: 7eafb0a8b9830a042b75f4fb830bd589, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3441297300107303669, guid: 7eafb0a8b9830a042b75f4fb830bd589, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4838710968523543276, guid: 7eafb0a8b9830a042b75f4fb830bd589, type: 3}
+      propertyPath: m_Name
+      value: AR_Entrance Room
+      objectReference: {fileID: 0}
+    - target: {fileID: 4838710968523543276, guid: 7eafb0a8b9830a042b75f4fb830bd589, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4838710968523543276, guid: 7eafb0a8b9830a042b75f4fb830bd589, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6401898405855216850, guid: 7eafb0a8b9830a042b75f4fb830bd589, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7500391104594669884, guid: 7eafb0a8b9830a042b75f4fb830bd589, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7500391104594669884, guid: 7eafb0a8b9830a042b75f4fb830bd589, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7500391104594669884, guid: 7eafb0a8b9830a042b75f4fb830bd589, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7500391104594669884, guid: 7eafb0a8b9830a042b75f4fb830bd589, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7500391104594669884, guid: 7eafb0a8b9830a042b75f4fb830bd589, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7500391104594669884, guid: 7eafb0a8b9830a042b75f4fb830bd589, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7500391104594669884, guid: 7eafb0a8b9830a042b75f4fb830bd589, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7500391104594669884, guid: 7eafb0a8b9830a042b75f4fb830bd589, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7500391104594669884, guid: 7eafb0a8b9830a042b75f4fb830bd589, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7500391104594669884, guid: 7eafb0a8b9830a042b75f4fb830bd589, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7704462056206810900, guid: 7eafb0a8b9830a042b75f4fb830bd589, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7eafb0a8b9830a042b75f4fb830bd589, type: 3}
+--- !u!4 &5114760300583409813 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7500391104594669884, guid: 7eafb0a8b9830a042b75f4fb830bd589, type: 3}
+  m_PrefabInstance: {fileID: 3381634444796766633}
+  m_PrefabAsset: {fileID: 0}

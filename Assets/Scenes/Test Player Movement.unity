@@ -3422,6 +3422,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bee1b3eb9562cd4f927699280645160, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatManager
+  BossCombat: 0
   freezePrefab: {fileID: 7411958787435584164, guid: 0b81703612626164fa8a6ad92f6982e3, type: 3}
   smokePrefab: {fileID: 5039506036672770471, guid: 829c2422620f9a5439171d80fb7adb8e, type: 3}
 --- !u!1 &753258120

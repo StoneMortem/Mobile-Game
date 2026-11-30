@@ -11,6 +11,9 @@ public class CombatManager : MonoBehaviour
     private PlayerScript player;
     private PlayerMovement playerMovement;
     private EnemyScript currentEnemy;
+    private BossScript currentBoss;
+
+    public bool BossCombat;
 
     // Prefabs
     [SerializeField] private GameObject freezePrefab;
@@ -44,13 +47,23 @@ public class CombatManager : MonoBehaviour
         Instance = this;
 
         currentEnemy = null;
+        currentBoss = null;
     }
 
     public void StartCombat(Transform enemy)
     {
         currentEnemy = enemy.GetComponent<EnemyScript>();
+        currentBoss = enemy.GetComponent<BossScript>();
 
+        if (currentBoss != null)
+        {
+            BossCombat = true;
+        }
+        else {
+            BossCombat = false;
+        }
         SpellController.Instance.ActivateSpellButtons(enemy);
+
 
         StartCoroutine(CombatLoop());
     }
@@ -60,26 +73,48 @@ public class CombatManager : MonoBehaviour
         bool bothAlive = true;
 
         while (bothAlive)
-        {
-            yield return StartCoroutine(player.ChooseAttack(currentEnemy));
+        { if (!BossCombat) { //normal enemy
+                yield return StartCoroutine(player.ChooseAttack(currentEnemy));
 
-            yield return new WaitForSeconds(1f);
+                yield return new WaitForSeconds(1f);
 
-            if (!CheckHealth())
-            {
-                bothAlive = false;
-                break;
+                if (!CheckHealth())
+                {
+                    bothAlive = false;
+                    break;
+                }
+
+                yield return StartCoroutine(currentEnemy.Atk());
+
+                yield return new WaitForSeconds(1f);
+
+                if (!CheckHealth())
+                {
+                    bothAlive = false;
+                    break;
+                }
+            }
+        else
+            { //boss enemy
+                yield return StartCoroutine(player.ChooseAttack(currentBoss));
+                yield return new WaitForSeconds(1f);
+                if (!CheckHealth())
+                {
+                    bothAlive = false;
+                    break;
+                }
+
+                
+                yield return StartCoroutine(currentBoss.Atk());
+                yield return StartCoroutine(currentBoss.Atk2());
+                yield return new WaitForSeconds(1f);
+                if (!CheckHealth())
+                {
+                    bothAlive = false;
+                    break;
+                }
             }
 
-            yield return StartCoroutine(currentEnemy.Atk());
-
-            yield return new WaitForSeconds(1f);
-
-            if (!CheckHealth())
-            {
-                bothAlive = false;
-                break;
-            }
         }
 
         EndCombat();
@@ -98,10 +133,23 @@ public class CombatManager : MonoBehaviour
 
     private bool CheckHealth()
     {
-        if (currentEnemy.GetHealth() > 0 && player.GetHealth() > 0)
+        if(!BossCombat)
         {
-            return true;
+            if (currentEnemy.GetHealth() > 0 && player.GetHealth() > 0)
+            {
+                return true;
+            }
         }
+        else
+        {
+            if (currentBoss.GetHealth() > 0 && player.GetHealth() > 0)
+            {
+                return true;
+            }
+        }
+        
+
+        
         
         if (player.GetHealth() <= 0)
         {

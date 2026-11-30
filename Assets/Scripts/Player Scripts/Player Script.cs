@@ -230,6 +230,14 @@ public class PlayerScript : MonoBehaviour
             yield return StartCoroutine(TEMPAUTOATTACK(enemy));
     }
 
+    public IEnumerator ChooseAttack(BossScript enemy)
+    {
+        if (fireball)
+            yield return StartCoroutine(FireballAttack(enemy));
+        else
+            yield return StartCoroutine(TEMPAUTOATTACK(enemy));
+    }
+
     public IEnumerator TEMPAUTOATTACK(EnemyScript enemy)
     {
         TEMPATK = false;
@@ -262,6 +270,40 @@ public class PlayerScript : MonoBehaviour
 
         TEMPATK = true;
     }
+    public IEnumerator TEMPAUTOATTACK(BossScript enemy)
+    {
+        TEMPATK = false;
+
+
+        //damage calculation: Base Damage (Spear damage) * Dmg Mult , then roll crit chance to see if crit occurs, if so double damage
+        int randomNumber = UnityEngine.Random.Range(1, 101);
+        if (randomNumber <= critLvl)
+        {
+
+
+            Debug.Log("CRITICAL HIT! Dealt " + (2 * dmgMult * (spearLvl * 2)) + " damage to " + enemy.name);
+            StartCoroutine(enemy.Dmg(2 * (dmgMult) * (spearLvl * 2)));
+        }
+        else
+        {
+            StartCoroutine(enemy.Dmg(dmgMult * (spearLvl * 2)));
+        }
+
+
+        animator.Play("Player_Attack_Up");
+
+        // Wait for animation to finish
+        yield return null;
+        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+        yield return new WaitForSeconds(state.length);
+        animator.Play("Player_Idle");
+
+        yield return StartCoroutine(Attacking());
+
+        TEMPATK = true;
+    }
+
+
 
     public IEnumerator Attacking()
     {
@@ -312,6 +354,17 @@ public class PlayerScript : MonoBehaviour
 
     // spells
     IEnumerator FireballAttack(EnemyScript enemy)
+    {
+        fireball = false;
+
+        Vector3 spawnPosition = enemy.transform.position;
+
+        GameObject spawnedFireball = Instantiate(fireballPrefab, spawnPosition, Quaternion.identity);
+        FireballScript fireballScript = spawnedFireball.GetComponent<FireballScript>();
+
+        yield return StartCoroutine(fireballScript.Fireball(enemy));
+    }
+    IEnumerator FireballAttack(BossScript enemy)
     {
         fireball = false;
 

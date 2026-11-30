@@ -10222,7 +10222,7 @@ MonoBehaviour:
   potionText: {fileID: 1462113743}
   Skills: []
   UDisplay: {fileID: 0}
-  coinsAmt: 0
+  coinsAmt: 200
 --- !u!4 &1737384975
 Transform:
   m_ObjectHideFlags: 0
@@ -10251,21 +10251,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
   coinsText: {fileID: 0}
-  lvl: 1
+  lvl: 5
   kills: 0
   gold: 0
-  hpLvl: 1
-  dmgLvl: 1
-  critLvl: 1
-  dodgeLvl: 1
-  fb_dmgLvl: 1
+  hpLvl: 5
+  dmgLvl: 5
+  critLvl: 5
+  dodgeLvl: 5
+  fb_dmgLvl: 5
   fb_cdLvl: 1
   fz_durLvl: 1
   fz_cdLvl: 1
   s_durLvl: 1
   s_cdLvl: 1
-  spearLvl: 1
-  shieldLvl: 1
+  spearLvl: 5
+  shieldLvl: 5
   potionLvl: 1
   goldAmt: 0
   fireballPrefab: {fileID: 0}

@@ -31,4 +31,19 @@ public class FreezeScript : MonoBehaviour
 
         freezeAnimator.Play("Freeze");
     }
+    public void Freeze(BossScript enemy)
+    {
+        enemy.Freeze(freezeTimer);
+        Animator freezeAnimator = GetComponent<Animator>();
+
+        if (freezeAnimator == null)
+        {
+            Debug.LogError("No Animator found on the Freeze prefab!");
+            return;
+        }
+
+        Debug.Log("Playing Freeze animation on " + gameObject.name);
+
+        freezeAnimator.Play("Freeze");
+    }
 }

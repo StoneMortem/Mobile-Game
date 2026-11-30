@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1749537568008170269}
   - component: {fileID: 2285617337689520300}
   - component: {fileID: 8960523031379757735}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Floor/Ceiling
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1884,7 +1884,7 @@ GameObject:
   - component: {fileID: 8109745800915244624}
   - component: {fileID: 2550590782992070104}
   - component: {fileID: 2292847125567072172}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Objects
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2141,7 +2141,7 @@ GameObject:
   - component: {fileID: 1304907024982440354}
   - component: {fileID: 6310478601607220147}
   - component: {fileID: 6838421378966070804}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3542,7 +3542,7 @@ GameObject:
   - component: {fileID: 1292602721233026114}
   - component: {fileID: 7324428178602344726}
   - component: {fileID: 7355835499256315283}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Plain Room
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3604,7 +3604,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9163737505148484228}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy Spawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3637,7 +3637,7 @@ GameObject:
   - component: {fileID: 8796579485637242509}
   - component: {fileID: 3325888661277155180}
   - component: {fileID: 1411342673494980061}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Combat Trigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3728,7 +3728,7 @@ GameObject:
   - component: {fileID: 1015650074690966157}
   - component: {fileID: 530999521501755040}
   - component: {fileID: 1393186426396124913}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Foreground
   m_TagString: Untagged
   m_Icon: {fileID: 0}

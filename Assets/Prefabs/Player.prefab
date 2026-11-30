@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 854201117056419661}
   - component: {fileID: 1536823765788789610}
   - component: {fileID: 5505575696975844483}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -267,7 +267,7 @@ GameObject:
   - component: {fileID: 190135475700361190}
   - component: {fileID: 6043239140140890618}
   - component: {fileID: 6455395504699706881}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -340,7 +340,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6872758035229264750}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -379,7 +379,7 @@ GameObject:
   - component: {fileID: 5377034105932232963}
   - component: {fileID: 86583852315211415}
   - component: {fileID: 2460447166544084687}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -728,6 +728,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1412eb7298a9ea648b19e0e6290b44bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
+  coinsText: {fileID: 0}
   lvl: 1
   kills: 0
   gold: 0
@@ -744,6 +745,7 @@ MonoBehaviour:
   spearLvl: 1
   shieldLvl: 1
   potionLvl: 1
+  goldAmt: 0
   fireballPrefab: {fileID: 3714676693861118108, guid: aa7601ab7a8216d49bec3df74b792fe2, type: 3}
   smokePrefab: {fileID: 0}
   damageText: {fileID: 4863779775584943281}
@@ -758,7 +760,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3800626366353618834}
   - component: {fileID: 5465453825408540895}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Slider
   m_TagString: Untagged
   m_Icon: {fileID: 0}

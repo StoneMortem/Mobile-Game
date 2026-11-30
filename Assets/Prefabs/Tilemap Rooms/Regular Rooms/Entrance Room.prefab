@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3839096163367168282}
   - component: {fileID: 4688971044787639374}
   - component: {fileID: 4801443741040502987}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Entrance Room
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -74,7 +74,7 @@ GameObject:
   - component: {fileID: 3939801726577667322}
   - component: {fileID: 8296853272641937131}
   - component: {fileID: 8814106108259545932}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1475,7 +1475,7 @@ GameObject:
   - component: {fileID: 4920099571796413367}
   - component: {fileID: 4551277363768896466}
   - component: {fileID: 8405135682702835919}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Objects 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1931,7 +1931,7 @@ GameObject:
   - component: {fileID: 4391170076675374661}
   - component: {fileID: 4255670847993916916}
   - component: {fileID: 6407820680838275071}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Floor/Ceiling
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4223,7 +4223,7 @@ GameObject:
   - component: {fileID: 6069884847262286600}
   - component: {fileID: 563669037875994752}
   - component: {fileID: 4280353263321084660}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Objects
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5279,7 +5279,7 @@ GameObject:
   - component: {fileID: 3075776652703254485}
   - component: {fileID: 2587730908540773368}
   - component: {fileID: 4026954057663919017}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Foreground
   m_TagString: Untagged
   m_Icon: {fileID: 0}

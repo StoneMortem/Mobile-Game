@@ -188,6 +188,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1728365944520597826, guid: f6adecc262cd4fe47b9e26da951c6a4f, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2184804513940351001, guid: f6adecc262cd4fe47b9e26da951c6a4f, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 2550590782992070104, guid: f6adecc262cd4fe47b9e26da951c6a4f, type: 3}
       propertyPath: m_Tiles.Array.size
       value: 16
@@ -820,9 +828,17 @@ PrefabInstance:
       propertyPath: m_Tiles.Array.data[15].second.m_TileObjectToInstantiateIndex
       value: 65535
       objectReference: {fileID: 0}
+    - target: {fileID: 2949554206349196447, guid: f6adecc262cd4fe47b9e26da951c6a4f, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 3304314656893925732, guid: f6adecc262cd4fe47b9e26da951c6a4f, type: 3}
       propertyPath: m_Name
       value: Guarded Door Room
+      objectReference: {fileID: 0}
+    - target: {fileID: 3304314656893925732, guid: f6adecc262cd4fe47b9e26da951c6a4f, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 3304314656893925732, guid: f6adecc262cd4fe47b9e26da951c6a4f, type: 3}
       propertyPath: m_IsActive
@@ -831,6 +847,18 @@ PrefabInstance:
     - target: {fileID: 3325888661277155180, guid: f6adecc262cd4fe47b9e26da951c6a4f, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7118831820063919276, guid: f6adecc262cd4fe47b9e26da951c6a4f, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7426363452848368318, guid: f6adecc262cd4fe47b9e26da951c6a4f, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8105677761252161109, guid: f6adecc262cd4fe47b9e26da951c6a4f, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8796579485637242509, guid: f6adecc262cd4fe47b9e26da951c6a4f, type: 3}
       propertyPath: m_LocalPosition.x

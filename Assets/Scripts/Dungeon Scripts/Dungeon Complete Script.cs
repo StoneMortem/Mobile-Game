@@ -77,6 +77,11 @@ public class DungeonCompleteScript : MonoBehaviour
         adButton.gameObject.SetActive(true);
         noAdButton.gameObject.SetActive(true);
 
+        int goldCollected = PlayerScript.Instance.GetGoldCollected();
+        TextMeshProUGUI text = noAdButton.GetComponentInChildren<TextMeshProUGUI>();
+
+        text.text = "To Upgrade screen\nlose " + (goldCollected * 20 / 100) + " gold";
+
         adButton.onClick.AddListener(ReviveWithAd);
         noAdButton.onClick.AddListener(NoRevive);
     }
@@ -92,6 +97,16 @@ public class DungeonCompleteScript : MonoBehaviour
 
     public void NoRevive()
     {
+        int goldCollected = PlayerScript.Instance.GetGoldCollected();
+        int goldLost = goldCollected * 20 / 100;
+        int goldRemaining = PlayerScript.Instance.goldAmt - goldLost;
+
+        PlayerScript.Instance.goldAmt = goldRemaining;
+        PlayerPrefs.SetInt("Saved Gold", goldRemaining);
+        PlayerPrefs.Save();
+
+        PlayerScript.Instance.UpdateCoinsCounter();
+
         StartCoroutine(ToUpgradeScreen(0f));
     }
 }

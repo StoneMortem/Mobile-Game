@@ -54,6 +54,7 @@ public class PlayerScript : MonoBehaviour
     private float smokeTime = 0f;
 
     public int goldAmt;
+    private int goldCollected = 0;
 
     // Next attack
     private bool fireball = false;
@@ -75,6 +76,7 @@ public class PlayerScript : MonoBehaviour
 
     //Getters
     public float GetHealth() { return HP; }
+    public int GetGoldCollected() { return goldCollected; }
 
     void Awake()
     {
@@ -389,7 +391,9 @@ public class PlayerScript : MonoBehaviour
         {
             Debug.Log("player collider");
             Destroy(collision.gameObject);
-            goldAmt += UnityEngine.Random.Range(3, 6) * lvl;
+            goldAmt += UnityEngine.Random.Range(3, 6);
+
+            goldCollected += goldAmt;
             PlayerPrefs.SetInt("Saved Gold", goldAmt);
             PlayerPrefs.Save();
         }

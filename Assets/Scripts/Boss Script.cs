@@ -16,7 +16,7 @@ public class BossScript : MonoBehaviour
     public bool canAtk1 = true;
     public bool canAtk2 = true;
     private bool frozen = false;
-    private bool Dead = false;
+    private bool dead = false;
     private float frozenTime = 0;
 
     [SerializeField] GameObject FireWormProj;
@@ -98,7 +98,7 @@ public class BossScript : MonoBehaviour
         {
             frozenTime -= Time.deltaTime;
 
-            if (frozenTime <= 0f && !Dead)
+            if (frozenTime <= 0f && !dead)
             {
                 frozen = false;
                 anim.enabled = true;
@@ -171,12 +171,11 @@ public class BossScript : MonoBehaviour
         damageText.text = $"{damage}";
 
         Debug.Log("Boss took " + damage + ". Remaining health: " + health);
-        if (!anim.GetCurrentAnimatorStateInfo(0).IsName("Attack"))
-        {
-            anim.Play("Hurt");
-        }
 
-        StartCoroutine(ColorShift());
+        AnimatorStateInfo state = anim.GetCurrentAnimatorStateInfo(0);
+        if (!state.IsName("Attack1") && !state.IsName("Attack2"))
+            StartCoroutine(ColorShift());
+
         health -= damage;
         healthBar.value = health;
 
@@ -231,6 +230,7 @@ public class BossScript : MonoBehaviour
         yield return null;
         AnimatorStateInfo state = anim.GetCurrentAnimatorStateInfo(0);
         yield return new WaitForSeconds(state.length);
+        dead = true;
 
         //PS.gold += level * 2;
         PS.kills += 1;

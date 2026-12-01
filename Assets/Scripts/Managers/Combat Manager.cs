@@ -101,6 +101,7 @@ public class CombatManager : MonoBehaviour
                 if (!CheckHealth())
                 {
                     bothAlive = false;
+                    yield return new WaitForSeconds(1f);
                     break;
                 }
 

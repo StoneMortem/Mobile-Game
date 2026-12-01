@@ -13,6 +13,7 @@ public class DungeonCompleteScript : MonoBehaviour
     private Button adButton;
     private Button noAdButton;
 
+    AudioManager audioManager;
     // SETTERS
     public void SetDungeonCompleteText(TextMeshProUGUI dungeonCompleteText) { this.dungeonCompleteText = dungeonCompleteText; }
     public void SetAdButton(Button button) { adButton = button; }
@@ -30,6 +31,7 @@ public class DungeonCompleteScript : MonoBehaviour
         Instance = this;
 
         dungeonCompleteText.text = " ";
+        audioManager = GameObject.FindGameObjectWithTag("Audio").GetComponent<AudioManager>();
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -37,7 +39,7 @@ public class DungeonCompleteScript : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             CameraScript.Instance.SetFollowPlayer(false);
-
+            audioManager.PlaySFX(audioManager.dungeon_complete_s);
             dungeonCompleteText.text = "Dungeon Completed!";
 
             int level = PlayerPrefs.GetInt("Level", 1);
@@ -62,7 +64,7 @@ public class DungeonCompleteScript : MonoBehaviour
         int coins = Random.Range(1, 4) * level;
 
         PlayerScript.Instance.FailedDungeonCoins(coins);
-
+        audioManager.PlaySFX(audioManager.dungeon_fail_s);
         dungeonCompleteText.text = "Dungeon Failed...";
 
         // Turn on buttons after a few seconds

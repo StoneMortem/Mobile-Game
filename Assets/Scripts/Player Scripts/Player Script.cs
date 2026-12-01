@@ -58,6 +58,8 @@ public class PlayerScript : MonoBehaviour
     public int goldAmt;
     private int goldCollected = 0;
 
+    AudioManager audioManager;
+
     // Next attack
     private bool fireball = false;
     private bool smoke = false;
@@ -91,7 +93,7 @@ public class PlayerScript : MonoBehaviour
 
         Instance = this;
 
-
+        audioManager = GameObject.FindGameObjectWithTag("Audio").GetComponent<AudioManager>();
 
 
         //PlayerPrefs
@@ -384,7 +386,7 @@ public class PlayerScript : MonoBehaviour
     IEnumerator FireballAttack(EnemyScript enemy)
     {
         fireball = false;
-
+        audioManager.PlaySFX(audioManager.fireball_s);
         Vector3 spawnPosition = enemy.transform.position;
 
         GameObject spawnedFireball = Instantiate(fireballPrefab, spawnPosition, Quaternion.identity);
@@ -395,7 +397,7 @@ public class PlayerScript : MonoBehaviour
     IEnumerator FireballAttack(BossScript enemy)
     {
         fireball = false;
-
+        audioManager.PlaySFX(audioManager.fireball_s);
         Vector3 spawnPosition = enemy.transform.position;
 
         GameObject spawnedFireball = Instantiate(fireballPrefab, spawnPosition, Quaternion.identity);
@@ -466,6 +468,7 @@ public class PlayerScript : MonoBehaviour
 
     public IEnumerator GameOver()
     {
+        audioManager.PlaySFX(audioManager.player_death_s);
         animator.Play("Player_Die");
 
         // Wait for animation to finish

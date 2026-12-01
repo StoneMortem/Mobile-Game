@@ -30,6 +30,8 @@ public class EnemyScript : MonoBehaviour
     
     public GameObject coinsPrefab;
 
+    AudioManager audioManager;
+
 
     //later, we will probably have an ENUM dictating which enemy type spawns (and any particular stats unique to them)
     //but for now, I just want to create a generic enemy
@@ -40,8 +42,8 @@ public class EnemyScript : MonoBehaviour
 
     private void Awake()
     {
-        
-       
+
+        audioManager = GameObject.FindGameObjectWithTag("Audio").GetComponent<AudioManager>();
 
         // UI
         healthBar = GetComponentInChildren<Slider>();
@@ -162,6 +164,7 @@ public class EnemyScript : MonoBehaviour
 
     private void Die()
     {
+        audioManager.PlaySFX(audioManager.enemy_death_s);
         anim.Play("Death");
         //PS.gold += level * 2;
         PS.kills += 1;
@@ -175,6 +178,7 @@ public class EnemyScript : MonoBehaviour
         Destroy(gameObject,.5f);
         spawnPosition = new Vector2(transform.position.x, (float)-0.36);
         Instantiate(coinsPrefab, spawnPosition, Quaternion.identity);
+        audioManager.PlaySFX(audioManager.coin_collection_s);
 
 
     }

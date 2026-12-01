@@ -5,7 +5,12 @@ public class FreezeScript : MonoBehaviour
 {
     private float freezeTimer = 5f; // Determined by upgrades later
     private float cooldown = 20f; // Determined by upgrades later
+    AudioManager audioManager;
 
+    private void Awake()
+    {
+        audioManager = GameObject.FindGameObjectWithTag("Audio").GetComponent<AudioManager>();
+    }
     private void Update()
     {
         freezeTimer -= Time.deltaTime;
@@ -18,6 +23,7 @@ public class FreezeScript : MonoBehaviour
 
     public void Freeze(EnemyScript enemy)
     {
+        audioManager.PlaySFX(audioManager.freeze_s);
         enemy.Freeze(freezeTimer);
         Animator freezeAnimator = GetComponent<Animator>();
 

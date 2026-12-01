@@ -70,8 +70,12 @@ public class Upgrades : MonoBehaviour
     public int coinsAmt;
     string playerCoins;
 
+    AudioManager audioManager;
 
-
+    private void Awake()
+    {
+        audioManager = GameObject.FindGameObjectWithTag("Audio").GetComponent<AudioManager>();
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -188,6 +192,8 @@ public class Upgrades : MonoBehaviour
             PS.SetDmg(2 * PS.dmgLvl * 1.25f);
             dmgCost = PS.dmgLvl * 10f * 1.5f;
 
+            audioManager.PlaySFX(audioManager.buying_s);
+
             Debug.Log("Damage upgraded to level " + dmgLvl + ". Gold remaining: " + PS.goldAmt);
         }
         else
@@ -210,7 +216,7 @@ public class Upgrades : MonoBehaviour
 
             critCost = critLvl * 10f * 1.5f;
             PS.SetCrit(critLvl);
-
+            audioManager.PlaySFX(audioManager.buying_s);
             Debug.Log("Crit chance upgraded to level " + critLvl + ". Gold remaining: " + PS.goldAmt);
         }
         else
@@ -232,7 +238,7 @@ public class Upgrades : MonoBehaviour
             hpCost = hpLvl * 10f * 1.5f;
             PS.hpLvl++;
             PS.SetMaxHP(20 + (PS.hpLvl * 10));
-            
+            audioManager.PlaySFX(audioManager.buying_s);
             Debug.Log("Health upgraded to level " + hpLvl + ". Gold remaining: " + PS.goldAmt);
         }
         else
@@ -249,7 +255,7 @@ public class Upgrades : MonoBehaviour
             PS.goldAmt -= (int)skillCost;
             skillSlots++;
             skillCost *=  100f * 3f;
-            
+            audioManager.PlaySFX(audioManager.buying_s);
             Debug.Log("Skill slots increased to " + skillSlots + ". Gold remaining: " + PS.goldAmt);
         }
         else
@@ -269,6 +275,7 @@ public class Upgrades : MonoBehaviour
             PS.goldAmt -= (int)fb_damageCost;
             Debug.Log("FB_damage upgraded to level " + fb_damageLvl + ". Gold remaining: " + PS.goldAmt);
             fb_damageCost = fb_damageLvl * 10f * 1.5f;
+            audioManager.PlaySFX(audioManager.buying_s);
         }
         else
         {
@@ -289,6 +296,7 @@ public class Upgrades : MonoBehaviour
             PS.goldAmt -= (int)fb_cooldownCost;
             Debug.Log("FB_cooldown upgraded to level " + fb_cooldownLvl + ". Gold remaining: " + PS.goldAmt);
             fb_cooldownCost = fb_cooldownLvl * 10f * 1.5f;
+            audioManager.PlaySFX(audioManager.buying_s);
         }
         else
         {
@@ -308,6 +316,7 @@ public class Upgrades : MonoBehaviour
             PS.goldAmt -= (int)fz_durationCost;
             Debug.Log("FZ_duration upgraded to level " + fz_durationLvl + ". Gold remaining: " + PS.goldAmt);
             fz_durationCost = fz_durationLvl * 10f * 1.5f;
+            audioManager.PlaySFX(audioManager.buying_s);
         }
         else
         {
@@ -327,6 +336,7 @@ public class Upgrades : MonoBehaviour
             PS.goldAmt -= (int)fz_cooldownCost;
             Debug.Log("FZ_cooldown upgraded to level " + fz_cooldownLvl + ". Gold remaining: " + PS.goldAmt);
             fz_cooldownCost = fz_cooldownLvl * 10f * 1.5f;
+            audioManager.PlaySFX(audioManager.buying_s);
         }
         else
         {
@@ -346,6 +356,7 @@ public class Upgrades : MonoBehaviour
             PS.goldAmt -= (int)s_durationCost;
             s_durationCost = s_durationLvl * 10f * 1.5f;
             Debug.Log("S_duration upgraded to level " + s_durationLvl + ". Gold remaining: " + PS.goldAmt);
+            audioManager.PlaySFX(audioManager.buying_s);
         }
         else
         {
@@ -365,6 +376,7 @@ public class Upgrades : MonoBehaviour
             PS.goldAmt -= (int)s_cooldownCost;
             Debug.Log("S_cooldown upgraded to level " + s_cooldownLvl + ". Gold remaining: " + PS.goldAmt);
             s_cooldownCost = s_cooldownLvl * 10f * 1.5f;
+            audioManager.PlaySFX(audioManager.buying_s);
         }
         else
         {
@@ -383,6 +395,7 @@ public class Upgrades : MonoBehaviour
             PS.goldAmt -= (int)spearCost;
             Debug.Log("Spear upgraded to level " + PS.spearLvl + ". Gold remaining: " + PS.goldAmt);
             spearCost = PS.spearLvl * 10f * 1.5f;
+            audioManager.PlaySFX(audioManager.buying_s);
         }
         else
         {
@@ -401,6 +414,7 @@ public class Upgrades : MonoBehaviour
             PS.goldAmt -= (int)shieldCost;
             Debug.Log("Shield upgraded to level " + PS.shieldLvl + ". Gold remaining: " + PS.goldAmt);
             shieldCost = PS.shieldLvl * 10f * 1.5f;
+            audioManager.PlaySFX(audioManager.buying_s);
         }
         else
         {
@@ -418,6 +432,7 @@ public class Upgrades : MonoBehaviour
             PS.goldAmt -= (int)potionCost;
             Debug.Log("Potion upgraded to level " + PS.potionLvl + ". Gold remaining: " + PS.goldAmt);
             potionCost = PS.potionLvl * 10f * 1.5f;
+            audioManager.PlaySFX(audioManager.buying_s);
         }
         else
         {

@@ -22,6 +22,8 @@ public class PlayerScript : MonoBehaviour
     //[SerializeField] private TMP_Text coinCounter;
     public TextMeshProUGUI coinsText;
 
+    int potions;
+
     #region PlayerStats
     private float HP = 20;
     private float maxHP = 20;
@@ -66,8 +68,9 @@ public class PlayerScript : MonoBehaviour
 
     // UI
     [SerializeField] TMP_Text damageText;
+    [SerializeField] TMP_Text potionCount;
     private Slider healthBar;
-
+   
 
     public bool TEMPATK = true;
 
@@ -107,6 +110,10 @@ public class PlayerScript : MonoBehaviour
             healthBar.maxValue = maxHP;
             healthBar.value = HP;
         }
+        potions = potionLvl;
+        //potionCount.text = potions.ToString();
+
+        
 
     }
 
@@ -223,7 +230,7 @@ public class PlayerScript : MonoBehaviour
         PlayerPrefs.Save();
     }
 
-    //PLACEHOLDER METHOD
+   
     public IEnumerator ChooseAttack(EnemyScript enemy)
     {
         if (fireball)
@@ -321,7 +328,7 @@ public class PlayerScript : MonoBehaviour
 
         string textDamage = damage.ToString("F2");
 
-        if (!smoke)
+        if (!smoke & damage >= 0)
         {
             damageText.text = $"{textDamage}";
 
@@ -341,7 +348,26 @@ public class PlayerScript : MonoBehaviour
             {
                 yield return new WaitForSeconds(.5f);
             }
-        } else
+        } 
+        else if (damage < 0) //jank healing LOL
+        {
+            damageText.text = "+" + damage + "!";
+            if(HP + damage > maxHP)
+            {
+                HP = maxHP;
+            }
+            else
+            {
+                HP += damage;
+            }
+                
+            healthBar.value = HP;
+            Spr.color = Color.green;
+            yield return new WaitForSeconds(.1f);
+            Spr.color = Color.white;
+            damageText.text = "";
+        }
+        else
         {
             damageText.text = "0";
             yield return new WaitForSeconds(.5f);
@@ -376,6 +402,24 @@ public class PlayerScript : MonoBehaviour
         FireballScript fireballScript = spawnedFireball.GetComponent<FireballScript>();
 
         yield return StartCoroutine(fireballScript.Fireball(enemy));
+    }
+
+    public void Potion()
+    {
+        if (potions >= 0)
+        {
+            potions -= 1;
+            potionCount.text = potions.ToString();
+            StartCoroutine(TakeDamage(-(maxHP * .15f)));
+
+
+        }
+        else
+        {
+            //do nothing!
+        }
+        
+
     }
 
     public void Hide(float smokeTime)

@@ -95,6 +95,11 @@ public class EnemyScript : MonoBehaviour
             if (frozenTime <= 0f)
             {
                 frozen = false;
+                anim.enabled = true;
+            }
+            else
+            {
+                anim.enabled = false;
             }
         }
     }

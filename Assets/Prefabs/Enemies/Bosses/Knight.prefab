@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1234278084547285864}
   - component: {fileID: 1523238266785988964}
   - component: {fileID: 143236732813952136}
+  - component: {fileID: -1715401539333775115}
   - component: {fileID: 4182517350751009754}
   - component: {fileID: 4105477025123797897}
   - component: {fileID: 2641919660976337291}
@@ -120,7 +121,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &4182517350751009754
+--- !u!114 &-1715401539333775115
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -128,6 +129,29 @@ MonoBehaviour:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2989401798952750049}
   m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cd9cd353fce923459aff59f41f28190, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossScript
+  atk2Interval: 0
+  atkInterval: 0
+  health: 0
+  level: 0
+  dmg: 0
+  dmg2: 0
+  canAtk1: 1
+  canAtk2: 1
+  FireWormProj: {fileID: 7215623198946735484, guid: 07a2f145fc7788d43bc53c5bfa54c202, type: 3}
+  damageText: {fileID: 8690474324751922125, guid: d552354014296d145870917be4a4e011, type: 3}
+  coinsPrefab: {fileID: 3725490322399006524, guid: 264d3440103e9dd41a67bb73d213c5db, type: 3}
+--- !u!114 &4182517350751009754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2989401798952750049}
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5ea505c2d9b125848bb82d580f50a07d, type: 3}
   m_Name: 
@@ -200,17 +224,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.07, y: 0.025}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.49, y: 0.53}
+    oldSize: {x: 1.8, y: 1.8}
     newSize: {x: 0.56, y: 0.35}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.48, y: 0.54}
+  m_Size: {x: 0.51, y: 0.54}
   m_EdgeRadius: 0
 --- !u!1 &5169160567055341422
 GameObject:

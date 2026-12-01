@@ -22,6 +22,8 @@ public class PlayerScript : MonoBehaviour
     //[SerializeField] private TMP_Text coinCounter;
     public TextMeshProUGUI coinsText;
 
+    int potions;
+
     #region PlayerStats
     private float HP = 20;
     private float maxHP = 20;
@@ -54,6 +56,7 @@ public class PlayerScript : MonoBehaviour
     private float smokeTime = 0f;
 
     public int goldAmt;
+    private int goldCollected = 0;
 
     // Next attack
     private bool fireball = false;
@@ -65,8 +68,9 @@ public class PlayerScript : MonoBehaviour
 
     // UI
     [SerializeField] TMP_Text damageText;
+    [SerializeField] TMP_Text potionCount;
     private Slider healthBar;
-
+   
 
     public bool TEMPATK = true;
 
@@ -75,6 +79,7 @@ public class PlayerScript : MonoBehaviour
 
     //Getters
     public float GetHealth() { return HP; }
+    public int GetGoldCollected() { return goldCollected; }
 
     void Awake()
     {
@@ -105,6 +110,10 @@ public class PlayerScript : MonoBehaviour
             healthBar.maxValue = maxHP;
             healthBar.value = HP;
         }
+        potions = potionLvl;
+        //potionCount.text = potions.ToString();
+
+        
 
     }
 
@@ -221,8 +230,16 @@ public class PlayerScript : MonoBehaviour
         PlayerPrefs.Save();
     }
 
-    //PLACEHOLDER METHOD
+   
     public IEnumerator ChooseAttack(EnemyScript enemy)
+    {
+        if (fireball)
+            yield return StartCoroutine(FireballAttack(enemy));
+        else
+            yield return StartCoroutine(TEMPAUTOATTACK(enemy));
+    }
+
+    public IEnumerator ChooseAttack(BossScript enemy)
     {
         if (fireball)
             yield return StartCoroutine(FireballAttack(enemy));
@@ -262,6 +279,40 @@ public class PlayerScript : MonoBehaviour
 
         TEMPATK = true;
     }
+    public IEnumerator TEMPAUTOATTACK(BossScript enemy)
+    {
+        TEMPATK = false;
+
+
+        //damage calculation: Base Damage (Spear damage) * Dmg Mult , then roll crit chance to see if crit occurs, if so double damage
+        int randomNumber = UnityEngine.Random.Range(1, 101);
+        if (randomNumber <= critLvl)
+        {
+
+
+            Debug.Log("CRITICAL HIT! Dealt " + (2 * dmgMult * (spearLvl * 2)) + " damage to " + enemy.name);
+            StartCoroutine(enemy.Dmg(2 * (dmgMult) * (spearLvl * 2)));
+        }
+        else
+        {
+            StartCoroutine(enemy.Dmg(dmgMult * (spearLvl * 2)));
+        }
+
+
+        animator.Play("Player_Attack_Up");
+
+        // Wait for animation to finish
+        yield return null;
+        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+        yield return new WaitForSeconds(state.length);
+        animator.Play("Player_Idle");
+
+        yield return StartCoroutine(Attacking());
+
+        TEMPATK = true;
+    }
+
+
 
     public IEnumerator Attacking()
     {
@@ -277,7 +328,7 @@ public class PlayerScript : MonoBehaviour
 
         string textDamage = damage.ToString("F2");
 
-        if (!smoke)
+        if (!smoke & damage >= 0)
         {
             damageText.text = $"{textDamage}";
 
@@ -297,7 +348,26 @@ public class PlayerScript : MonoBehaviour
             {
                 yield return new WaitForSeconds(.5f);
             }
-        } else
+        } 
+        else if (damage < 0) //jank healing LOL
+        {
+            damageText.text = "+" + damage + "!";
+            if(HP + damage > maxHP)
+            {
+                HP = maxHP;
+            }
+            else
+            {
+                HP += damage;
+            }
+                
+            healthBar.value = HP;
+            Spr.color = Color.green;
+            yield return new WaitForSeconds(.1f);
+            Spr.color = Color.white;
+            damageText.text = "";
+        }
+        else
         {
             damageText.text = "0";
             yield return new WaitForSeconds(.5f);
@@ -322,6 +392,35 @@ public class PlayerScript : MonoBehaviour
 
         yield return StartCoroutine(fireballScript.Fireball(enemy));
     }
+    IEnumerator FireballAttack(BossScript enemy)
+    {
+        fireball = false;
+
+        Vector3 spawnPosition = enemy.transform.position;
+
+        GameObject spawnedFireball = Instantiate(fireballPrefab, spawnPosition, Quaternion.identity);
+        FireballScript fireballScript = spawnedFireball.GetComponent<FireballScript>();
+
+        yield return StartCoroutine(fireballScript.Fireball(enemy));
+    }
+
+    public void Potion()
+    {
+        if (potions >= 0)
+        {
+            potions -= 1;
+            potionCount.text = potions.ToString();
+            StartCoroutine(TakeDamage(-(maxHP * .15f)));
+
+
+        }
+        else
+        {
+            //do nothing!
+        }
+        
+
+    }
 
     public void Hide(float smokeTime)
     {
@@ -336,7 +435,9 @@ public class PlayerScript : MonoBehaviour
         {
             Debug.Log("player collider");
             Destroy(collision.gameObject);
-            goldAmt += UnityEngine.Random.Range(3, 6) * lvl;
+            goldAmt += UnityEngine.Random.Range(3, 6);
+
+            goldCollected += goldAmt;
             PlayerPrefs.SetInt("Saved Gold", goldAmt);
             PlayerPrefs.Save();
         }
